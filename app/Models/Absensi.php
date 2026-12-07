@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Absensi extends Model
+{
+    protected $table = 'Absensi';
+     protected $primaryKey = 'id_absensi';
+    public $timestamps = false;
+    protected $fillable = [
+        'id_siswa',
+        'id_kelas',
+        'tanggal',
+        'status',
+    ];
+
+    // Relasi ke Siswa
+    public function siswa()
+    {
+        return $this->belongsTo(Siswa::class, 'id_siswa', 'id_siswa');
+    }
+
+    // Relasi ke Kelas
+    public function kelas()
+    {
+        return $this->belongsTo(Kelas::class, 'id_kelas', 'id_kelas');
+    }
+}
